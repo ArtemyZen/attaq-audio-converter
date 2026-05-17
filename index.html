@@ -18,8 +18,9 @@
       --danger: #ff5577;
       --ok: #67ffb8;
       --border: rgba(117, 87, 255, 0.42);
-      --shadow: 0 0 40px rgba(155, 92, 255, 0.22), 0 0 90px rgba(255, 61, 242, 0.12);
-      --radius: 22px;
+      --border-soft: rgba(255,255,255,0.1);
+      --shadow: 0 0 28px rgba(155, 92, 255, 0.14), 0 0 65px rgba(255, 61, 242, 0.08);
+      --radius: 0px;
     }
 
     * { box-sizing: border-box; }
@@ -27,13 +28,14 @@
     html, body {
       margin: 0;
       min-height: 100%;
-      background: radial-gradient(circle at 20% 10%, rgba(255, 61, 242, 0.18), transparent 30%),
-                  radial-gradient(circle at 80% 20%, rgba(67, 243, 255, 0.14), transparent 32%),
-                  radial-gradient(circle at 50% 90%, rgba(155, 92, 255, 0.18), transparent 35%),
-                  linear-gradient(180deg, #05040b 0%, #080617 55%, #030207 100%);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       overflow-x: hidden;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 61, 242, 0.14), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(67, 243, 255, 0.1), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(155, 92, 255, 0.14), transparent 35%),
+        linear-gradient(180deg, #05040b 0%, #080617 55%, #030207 100%);
     }
 
     body::before {
@@ -41,12 +43,10 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: linear-gradient(to bottom, transparent, black 14%, black 75%, transparent);
+      background-image: radial-gradient(rgba(245,240,255,0.13) 1px, transparent 1px);
+      background-size: 7px 7px;
       opacity: 0.42;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.7));
     }
 
     body::after {
@@ -54,187 +54,254 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255,255,255,0.035) 0,
-        rgba(255,255,255,0.035) 1px,
-        transparent 1px,
-        transparent 5px
-      );
-      opacity: 0.14;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 5px),
+        linear-gradient(125deg, transparent 0%, rgba(255,255,255,0.035) 34%, transparent 35%, transparent 66%, rgba(255,255,255,0.025) 67%, transparent 68%);
+      opacity: 0.26;
       mix-blend-mode: screen;
     }
 
     .wrap {
-      width: min(1120px, calc(100% - 32px));
+      width: min(1420px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 34px 0 26px;
+      padding: 10px 0 24px;
       position: relative;
       z-index: 1;
     }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1fr 300px;
       gap: 18px;
-      margin-bottom: 22px;
+      align-items: stretch;
+      margin-bottom: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(13,10,28,0.88), rgba(7,6,16,0.82));
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
+
+    header::before,
+    .card::before,
+    .downloads-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, transparent 0%, rgba(67,243,255,0.045) 33%, transparent 34%, transparent 68%, rgba(255,61,242,0.045) 69%, transparent 70%),
+        radial-gradient(circle at 18% 0%, rgba(255,255,255,0.06), transparent 24%);
+      opacity: 0.9;
+    }
+
+    .brand, .tools-box, .card-inner, .downloads-inner { position: relative; z-index: 1; }
 
     .brand {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(34px, 5vw, 68px);
+      font-size: clamp(36px, 5.8vw, 72px);
       line-height: 0.92;
       letter-spacing: -0.055em;
       text-transform: uppercase;
-      text-shadow: 0 0 18px rgba(67, 243, 255, 0.5), 0 0 36px rgba(255, 61, 242, 0.36);
+      text-shadow: 0 0 16px rgba(67, 243, 255, 0.38), 0 0 34px rgba(255, 61, 242, 0.22);
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 15px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
+      line-height: 1.45;
     }
 
-    .top-link {
-      color: var(--cyan);
+    .tools-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 78px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,0.22);
       text-decoration: none;
-      border: 1px solid rgba(67, 243, 255, 0.42);
-      border-radius: 999px;
-      padding: 10px 14px;
-      background: rgba(67, 243, 255, 0.06);
-      box-shadow: 0 0 22px rgba(67, 243, 255, 0.12);
-      white-space: nowrap;
+      color: var(--text);
       transition: 160ms ease;
     }
 
-    .top-link:hover {
-      transform: translateY(-1px);
-      border-color: rgba(255, 61, 242, 0.72);
-      color: #fff;
+    .tools-box:hover {
+      border-color: rgba(255,61,242,0.7);
+      background: rgba(67,243,255,0.06);
+    }
+
+    .tools-small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .tools-title {
+      color: var(--yellow);
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .tools-desc {
+      color: var(--muted);
+      font-size: 13px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
-    .card {
+    .card,
+    .downloads-panel {
       background: linear-gradient(180deg, var(--panel), var(--panel-2));
       border: 1px solid var(--border);
-      border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow: hidden;
       position: relative;
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(135deg, rgba(67, 243, 255, 0.1), transparent 22%, transparent 70%, rgba(255, 61, 242, 0.09));
-    }
-
-    .card-inner {
-      position: relative;
+    .card-inner,
+    .downloads-inner {
       padding: 18px;
     }
 
     .section-title {
       margin: 0 0 14px;
       color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
     }
 
     .dropzone {
-      min-height: 220px;
-      border: 1px dashed rgba(67, 243, 255, 0.58);
-      border-radius: 19px;
+      min-height: 90px;
+      border: 1px solid rgba(67, 243, 255, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 16px;
       background: rgba(5, 4, 11, 0.42);
       transition: 160ms ease;
       cursor: pointer;
     }
 
     .dropzone.dragover {
-      transform: scale(1.01);
+      transform: scale(1.005);
       border-color: var(--pink);
-      box-shadow: inset 0 0 30px rgba(255, 61, 242, 0.16), 0 0 28px rgba(67, 243, 255, 0.14);
+      box-shadow: inset 0 0 30px rgba(255, 61, 242, 0.14), 0 0 24px rgba(67, 243, 255, 0.12);
     }
 
-    .drop-icon {
-      font-size: 58px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 18px rgba(67, 243, 255, 0.5));
-    }
+    .drop-icon { display: none; }
 
     .drop-main {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
     }
 
     .drop-sub {
-      max-width: 500px;
+      max-width: 620px;
       color: var(--muted);
-      line-height: 1.5;
-      font-size: 14px;
+      line-height: 1.35;
+      font-size: 13px;
     }
 
     input[type="file"] { display: none; }
 
-    .queue-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 16px;
-      margin-bottom: 10px;
-      color: var(--muted);
-      font-size: 13px;
+    .queue-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
     }
 
-    .queue-count {
-      color: var(--cyan);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .queue-header {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .mini-box {
+      min-height: 72px;
+      border: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.18);
+      padding: 10px 12px;
+    }
+
+    .mini-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .mini-value {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .mini-sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 6px;
     }
 
     .file-list {
       display: grid;
-      gap: 6px;
-      max-height: 520px;
+      gap: 0;
+      max-height: 385px;
       overflow: auto;
-      padding-right: 3px;
+      border: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.15);
+    }
+
+    .file-empty {
+      color: var(--muted);
+      padding: 16px;
+      font-size: 13px;
+      text-align: center;
     }
 
     .file-item {
-      border: 1px solid rgba(155, 92, 255, 0.32);
-      border-radius: 12px;
-      padding: 7px 8px;
-      background: rgba(0,0,0,0.18);
+      border-bottom: 1px solid rgba(255,255,255,0.075);
+      padding: 6px 8px;
+      background: rgba(0,0,0,0.08);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(150px, 210px) auto;
+      grid-template-columns: 22px minmax(0, 1fr) minmax(160px, 220px) 28px;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+    }
+
+    .file-item:last-child { border-bottom: 0; }
+
+    .drag-dots {
+      color: rgba(245,240,255,0.45);
+      font-size: 16px;
+      line-height: 1;
+      text-align: center;
     }
 
     .file-main {
@@ -266,7 +333,6 @@
       color: var(--danger);
       width: 28px;
       height: 28px;
-      border-radius: 9px;
       padding: 0;
       font-size: 14px;
       letter-spacing: 0;
@@ -292,28 +358,18 @@
       filter: drop-shadow(0 0 12px rgba(155, 92, 255, 0.14));
     }
 
-    .batch-download {
-      display: none;
-      width: 100%;
-      margin-top: 14px;
-      background: linear-gradient(135deg, var(--yellow), var(--cyan));
-      box-shadow: 0 0 26px rgba(255, 230, 109, 0.12), 0 0 34px rgba(67, 243, 255, 0.12);
-    }
-
-    .batch-download.visible {
-      display: block;
-    }
-
     .controls {
       display: grid;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .control {
-      border: 1px solid rgba(255,255,255,0.08);
+    .control,
+    .toggle-card {
+      border: 1px solid var(--border-soft);
       background: rgba(0,0,0,0.18);
-      border-radius: 16px;
       padding: 13px;
+      min-height: 118px;
     }
 
     label {
@@ -321,12 +377,12 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
       color: #fff;
       font-size: 13px;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-weight: 900;
     }
 
     .hint {
@@ -337,46 +393,38 @@
       font-size: 12px;
     }
 
+    .control-hint,
     .toggle-copy {
       color: var(--muted);
       font-size: 12px;
-      line-height: 1.45;
-      margin-top: -2px;
-      padding: 0 2px;
-    }
-
-    select, input[type="range"] {
-      width: 100%;
+      line-height: 1.4;
+      margin-top: 10px;
     }
 
     select {
+      width: 100%;
       appearance: none;
-      border: 1px solid rgba(67, 243, 255, 0.3);
-      border-radius: 14px;
+      border: 1px solid rgba(67, 243, 255, 0.26);
       background: #090718;
       color: var(--text);
-      padding: 12px 14px;
-      font-size: 15px;
+      padding: 11px 12px;
+      font-size: 14px;
       outline: none;
     }
 
     select:focus {
       border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(255, 61, 242, 0.12);
+      box-shadow: 0 0 0 2px rgba(255, 61, 242, 0.12);
     }
 
     .toggle-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      display: contents;
     }
 
     .toggle-card {
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(0,0,0,0.18);
-      border-radius: 16px;
-      padding: 12px;
-      display: grid;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
     }
 
@@ -393,54 +441,74 @@
     .toggle input { display: none; }
 
     .switch {
-      width: 42px;
-      height: 23px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(0,0,0,0.32);
+      width: 50px;
+      height: 24px;
+      border: 1px solid rgba(67, 243, 255, 0.42);
+      background: rgba(0,0,0,0.34);
       position: relative;
       flex: 0 0 auto;
+    }
+
+    .switch::before {
+      content: "OFF";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
     }
 
     .switch::after {
       content: "";
       position: absolute;
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      left: 2px;
-      top: 2px;
+      width: 10px;
+      height: 16px;
+      right: 4px;
+      top: 3px;
       background: var(--muted);
+      opacity: 0.45;
       transition: 160ms ease;
     }
 
     .toggle input:checked + .switch {
-      border-color: rgba(67, 243, 255, 0.65);
-      background: rgba(67, 243, 255, 0.16);
+      border-color: rgba(255, 230, 109, 0.72);
+      background: rgba(255,230,109,0.12);
+      box-shadow: 0 0 18px rgba(255,230,109,0.12);
+    }
+
+    .toggle input:checked + .switch::before {
+      content: "ON";
+      color: var(--yellow);
     }
 
     .toggle input:checked + .switch::after {
-      transform: translateX(19px);
-      background: var(--cyan);
-      box-shadow: 0 0 16px rgba(67, 243, 255, 0.62);
+      right: 34px;
+      background: var(--yellow);
+      opacity: 1;
+      box-shadow: 0 0 12px rgba(255, 230, 109, 0.62);
     }
 
     .button-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     button {
-      border: 0;
-      border-radius: 16px;
-      padding: 14px 16px;
-      color: #070510;
+      border: 1px solid var(--border-soft);
+      border-radius: 0;
+      padding: 13px 15px;
+      color: var(--text);
+      background: rgba(255,255,255,0.06);
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       cursor: pointer;
       transition: 150ms ease;
     }
@@ -453,13 +521,21 @@
 
     .primary {
       background: linear-gradient(135deg, var(--cyan), var(--pink));
+      color: #070510;
+      border-color: rgba(255,255,255,0.18);
       box-shadow: 0 0 26px rgba(67, 243, 255, 0.18), 0 0 34px rgba(255, 61, 242, 0.14);
     }
 
     .secondary {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.06);
       color: var(--text);
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid var(--border-soft);
+    }
+
+    .danger-btn {
+      background: rgba(255,85,119,0.1);
+      color: var(--danger);
+      border-color: rgba(255,85,119,0.32);
     }
 
     button:not(:disabled):hover {
@@ -470,10 +546,9 @@
     .status {
       min-height: 42px;
       margin-top: 14px;
-      border-radius: 15px;
       padding: 12px;
       background: rgba(0,0,0,0.2);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--border-soft);
       color: var(--muted);
       line-height: 1.45;
       font-size: 14px;
@@ -482,39 +557,91 @@
     .status.ok { color: var(--ok); border-color: rgba(103,255,184,0.25); }
     .status.bad { color: var(--danger); border-color: rgba(255,85,119,0.3); }
 
-    .download-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-      max-height: 360px;
-      overflow: auto;
-      padding-right: 3px;
+    .small-note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
     }
 
-    .download-link {
+    .downloads-panel {
+      margin-top: 0;
+    }
+
+    .downloads-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .batch-download {
+      display: none;
+      min-width: 190px;
+      background: linear-gradient(135deg, var(--yellow), var(--cyan));
+      color: #070510;
+      box-shadow: 0 0 24px rgba(255, 230, 109, 0.12), 0 0 32px rgba(67, 243, 255, 0.12);
+    }
+
+    .batch-download.visible { display: inline-block; }
+
+    .download-list {
+      display: grid;
+      gap: 0;
+      max-height: 360px;
+      overflow: auto;
+      border: 1px solid var(--border-soft);
+      background: rgba(0,0,0,0.15);
+    }
+
+    .download-empty {
+      color: var(--muted);
+      padding: 16px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .download-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px 72px;
+      align-items: center;
+      gap: 12px;
       color: var(--text);
       text-decoration: none;
-      border: 1px solid rgba(67, 243, 255, 0.26);
-      background: rgba(67, 243, 255, 0.06);
-      border-radius: 15px;
-      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.075);
+      background: rgba(67, 243, 255, 0.035);
+      padding: 10px 12px;
       transition: 160ms ease;
+      min-height: 42px;
     }
+
+    .download-link:last-child { border-bottom: 0; }
 
     .download-link:hover {
       border-color: rgba(255, 61, 242, 0.62);
-      transform: translateY(-1px);
+      background: rgba(255,61,242,0.065);
     }
 
-    .small-note {
-      margin-top: 14px;
-      color: var(--muted);
+    .download-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .download-ready {
+      color: var(--ok);
       font-size: 12px;
-      line-height: 1.55;
+      font-weight: 900;
+    }
+
+    .download-size {
+      color: var(--muted);
+      text-align: right;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     footer {
@@ -522,7 +649,7 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      margin-top: 18px;
+      margin-top: 14px;
       color: var(--muted);
       font-size: 13px;
     }
@@ -532,13 +659,19 @@
 
     .version { opacity: 0.75; }
 
-    @media (max-width: 860px) {
-      header { align-items: flex-start; flex-direction: column; }
+    @media (max-width: 1080px) {
+      header { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
-      .button-row, .toggle-row { grid-template-columns: 1fr; }
-      .file-item { grid-template-columns: 1fr; }
-      .dropzone { min-height: 220px; }
-      .top-link { white-space: normal; }
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 18px, 1420px); }
+      .controls, .queue-header { grid-template-columns: 1fr; }
+      .button-row, .queue-actions { grid-template-columns: 1fr; }
+      .file-item { grid-template-columns: 1fr; align-items: start; }
+      .download-link { grid-template-columns: 1fr; }
+      .download-size { text-align: left; }
+      h1 { font-size: clamp(32px, 12vw, 54px); }
     }
   </style>
 </head>
@@ -549,32 +682,59 @@
         <h1>ATTAQ Audio Converter</h1>
         <div class="subtitle">Free, fast and convenient audio converter with batch conversion support.</div>
       </div>
-      <a class="top-link" href="https://artemyzen.github.io/attaq-audio-tools/" target="_blank" rel="noopener">Other ATTAQ Audio Tools</a>
+      <a class="tools-box" href="https://artemyzen.github.io/attaq-audio-tools/" target="_blank" rel="noopener">
+        <div class="tools-small">More Tools</div>
+        <div class="tools-title">Other ATTAQ Audio Tools</div>
+        <div class="tools-desc">Open the full collection</div>
+      </a>
     </header>
 
     <main class="grid">
       <section class="card">
         <div class="card-inner">
-          <h2 class="section-title">Input Queue</h2>
+          <h2 class="section-title">Audio Queue</h2>
           <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose audio files">
             <div class="drop-icon">◈</div>
-            <div class="drop-main">Drop audio files here</div>
-            <div class="drop-sub">or click to choose up to 50 files. Each file can be previewed before conversion. Everything happens locally in your browser.</div>
+            <div class="drop-main">Drop audio files here or click</div>
+            <div class="drop-sub">mp3, wav, ogg, m4a – browser support may vary. Up to 50 files per batch.</div>
             <input id="fileInput" type="file" accept="audio/*" multiple />
           </div>
 
-          <div class="queue-header">
-            <span class="queue-count" id="queueCount">0 files</span>
-            <span>Maximum 50 files per batch</span>
+          <div class="queue-actions">
+            <button id="addFilesBtn" class="secondary" type="button">Add Files</button>
+            <button id="clearQueueBtn" class="danger-btn" type="button" disabled>Clear Queue</button>
           </div>
 
           <div id="fileList" class="file-list"></div>
+
+          <div class="queue-header">
+            <div class="mini-box">
+              <div class="mini-label">Files</div>
+              <div class="mini-value" id="queueCount">0</div>
+              <div class="mini-sub">In queue</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Limit</div>
+              <div class="mini-value">50</div>
+              <div class="mini-sub">Files per batch</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Format</div>
+              <div class="mini-value" id="formatStat">WAV</div>
+              <div class="mini-sub">Output format</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Mode</div>
+              <div class="mini-value">Batch</div>
+              <div class="mini-sub">Multiple files</div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-inner">
-          <h2 class="section-title">Export</h2>
+          <h2 class="section-title">Export Controls</h2>
 
           <div class="controls">
             <div class="control">
@@ -584,6 +744,7 @@
                 <option value="mp3">MP3</option>
                 <option value="ogg">OGG</option>
               </select>
+              <div class="control-hint">Choose the output format.</div>
             </div>
 
             <div class="control">
@@ -593,6 +754,7 @@
                 <option value="medium" selected>Medium</option>
                 <option value="high">High</option>
               </select>
+              <div class="control-hint">Balance between file size and quality.</div>
             </div>
 
             <div class="control">
@@ -602,6 +764,7 @@
                 <option value="44100">44.1 kHz</option>
                 <option value="48000">48 kHz</option>
               </select>
+              <div class="control-hint">Output sample rate.</div>
             </div>
 
             <div class="control">
@@ -611,6 +774,7 @@
                 <option value="mono">Mono</option>
                 <option value="stereo">Stereo</option>
               </select>
+              <div class="control-hint">Number of audio channels.</div>
             </div>
 
             <div class="toggle-row">
@@ -636,12 +800,11 @@
 
           <div class="button-row">
             <button id="convertBtn" class="primary" disabled>Convert All</button>
+            <button id="downloadAllBtn" class="secondary" disabled>Download All</button>
             <button id="clearBtn" class="secondary" disabled>Clear</button>
           </div>
 
           <div id="status" class="status">Load audio files to start.</div>
-          <button id="downloadAllBtn" class="batch-download" disabled>Download All</button>
-          <div id="downloads" class="download-list"></div>
 
           <div class="small-note">
             OGG export uses browser-supported encoding when available, usually OGG Opus. MP3 export uses browser MediaRecorder support where available. WAV export is the most reliable option. Batch conversion is limited to 50 files to keep the browser stable.
@@ -649,6 +812,15 @@
         </div>
       </section>
     </main>
+
+    <section class="downloads-panel">
+      <div class="downloads-inner">
+        <div class="downloads-head">
+          <h2 class="section-title">Downloads</h2>
+        </div>
+        <div id="downloads" class="download-list"></div>
+      </div>
+    </section>
 
     <footer>
       <div>By Artemy Zen · <a href="https://t.me/archichtotodelajet" target="_blank" rel="noopener">Telegram</a></div>
@@ -663,8 +835,11 @@
 
     const dropzone = $('dropzone');
     const fileInput = $('fileInput');
+    const addFilesBtn = $('addFilesBtn');
     const fileList = $('fileList');
     const queueCount = $('queueCount');
+    const clearQueueBtn = $('clearQueueBtn');
+    const formatStat = $('formatStat');
     const formatSelect = $('format');
     const qualitySelect = $('quality');
     const sampleRateSelect = $('sampleRate');
@@ -706,13 +881,14 @@
     }
 
     function updateButtons() {
-      convertBtn.disabled = fileQueue.length === 0 || isConverting;
-      clearBtn.disabled = fileQueue.length === 0 || isConverting;
+      const hasFiles = fileQueue.length > 0;
+      convertBtn.disabled = !hasFiles || isConverting;
+      clearBtn.disabled = !hasFiles || isConverting;
+      clearQueueBtn.disabled = !hasFiles || isConverting;
     }
 
     function updateQueueCount() {
-      const count = fileQueue.length;
-      queueCount.textContent = `${count} ${count === 1 ? 'file' : 'files'}`;
+      queueCount.textContent = String(fileQueue.length);
     }
 
     function clearDownloads() {
@@ -721,12 +897,18 @@
       downloadUrls = [];
       convertedFiles = [];
       updateDownloadAllButton();
+      renderDownloadsEmpty();
+    }
+
+    function renderDownloadsEmpty() {
+      if (!convertedFiles.length) {
+        downloads.innerHTML = '<div class="download-empty">Converted files will appear here.</div>';
+      }
     }
 
     function updateDownloadAllButton() {
       const hasMultipleDownloads = convertedFiles.length > 1;
       downloadAllBtn.disabled = !hasMultipleDownloads;
-      downloadAllBtn.classList.toggle('visible', hasMultipleDownloads);
     }
 
     function resetAll() {
@@ -741,6 +923,7 @@
 
     function updateFormatUI() {
       const fmt = formatSelect.value;
+      formatStat.textContent = fmt.toUpperCase();
       if (fmt === 'wav') {
         qualitySelect.disabled = true;
         qualityHint.textContent = 'not used for WAV';
@@ -809,10 +992,16 @@
       updateQueueCount();
       fileList.innerHTML = '';
 
+      if (!fileQueue.length) {
+        fileList.innerHTML = '<div class="file-empty">No files in queue.</div>';
+        return;
+      }
+
       fileQueue.forEach((item, index) => {
         const row = document.createElement('div');
         row.className = 'file-item';
         row.innerHTML = `
+          <div class="drag-dots">⋮⋮</div>
           <div class="file-main">
             <div class="file-name" title="${escapeHtml(item.file.name)}">${index + 1}. ${escapeHtml(item.file.name)}</div>
             <div class="file-meta">${prettyBytes(item.file.size)} · ${escapeHtml(item.file.type || 'unknown format')} · <span data-status-for="${item.id}" class="file-status">${escapeHtml(item.state || 'Ready')}</span></div>
@@ -1017,11 +1206,14 @@
       const ext = extensionFor(format, blob);
       const filename = `${cleanBaseName(sourceName)}_attaq.${ext}`;
       convertedFiles.push({ url, filename });
+
+      if (convertedFiles.length === 1) downloads.innerHTML = '';
+
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.className = 'download-link';
-      a.innerHTML = `<span>${escapeHtml(filename)}</span><strong>${prettyBytes(blob.size)}</strong>`;
+      a.innerHTML = `<span class="download-name">${escapeHtml(filename)}</span><span class="download-ready">✓ Ready</span><span class="download-size">${prettyBytes(blob.size)}</span>`;
       downloads.appendChild(a);
       updateDownloadAllButton();
     }
@@ -1099,6 +1291,7 @@
     }
 
     dropzone.addEventListener('click', () => fileInput.click());
+    addFilesBtn.addEventListener('click', () => fileInput.click());
     dropzone.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') fileInput.click();
     });
@@ -1125,10 +1318,13 @@
     formatSelect.addEventListener('change', updateFormatUI);
     convertBtn.addEventListener('click', convertAll);
     clearBtn.addEventListener('click', resetAll);
+    clearQueueBtn.addEventListener('click', resetAll);
     downloadAllBtn.addEventListener('click', downloadAllFiles);
 
     updateFormatUI();
     updateQueueCount();
+    renderFileList();
+    renderDownloadsEmpty();
   </script>
 </body>
 </html>
